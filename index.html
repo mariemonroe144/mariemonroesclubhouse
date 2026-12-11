@@ -270,9 +270,9 @@ details.tt .ttnote{color:var(--muted);margin:1rem 0}
       <img class="logo" src="logo.jpg" alt="Marie Monroe’s Clubhouse" width="220" height="220">
       <h1>A community clubhouse for wellness and entertainment</h1>
       <p class="sub">Alcohol free, inside a Grade II listed Victorian house. Somewhere to look after yourself, be entertained and belong, every week of the month.</p>
-      <p class="where">Winpenny House, Stockton High Street. Opening soon. Founding places are open now.</p>
+      <p class="where">Winpenny House, Stockton High Street. Opening soon. Join the waiting list to be first in.</p>
       <div class="ctas">
-        <a class="cta" href="/founding/">Claim a founding place</a>
+        <a class="cta" href="#apply" data-plan="Waiting list: founding member, £60 a month">Join the waiting list</a>
       </div>
       <div class="offer" id="scarce"><b>The founding 25:</b> £60 a month, locked in for life.</div>
     </div>
@@ -352,7 +352,7 @@ details.tt .ttnote{color:var(--muted);margin:1rem 0}
             <li>No joining fee</li>
             <li>Your photo and name on the founders’ wall, part of the Clubhouse’s history</li>
           </ul>
-          <a class="cta" href="/founding/">Claim a founding place</a>
+          <a class="cta" href="#apply" data-plan="Waiting list: founding member, £60 a month">Join the waiting list</a>
           <p class="fine" id="places">Twenty five founding places.</p>
         </div>
       </div>
@@ -364,8 +364,8 @@ details.tt .ttnote{color:var(--muted);margin:1rem 0}
         <p class="fine">A one off £25 joining fee applies to Club, Evening and Day. Not a member? Pay at the door, subject to space: £10 daytime classes, £12 evening events, £25 Silent Disco and Sober Rave.</p>
       </div>
       <div class="narrow" id="apply" style="padding:0;margin-top:3rem">
-        <h3 style="font-size:1.6rem;margin-bottom:.4rem">Apply or enquire</h3>
-        <p class="lede" style="margin-top:0">Tell us a little about yourself and we’ll be in touch personally.</p>
+        <h3 style="font-size:1.6rem;margin-bottom:.4rem">Join the waiting list</h3>
+        <p class="lede" style="margin-top:0">Pick what you’re interested in and we’ll be in touch personally when the doors open. Venue hire enquiries welcome here too.</p>
       <form id="applyform" novalidate>
         <input type="hidden" name="_subject" value="New Clubhouse membership application">
         <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
@@ -376,6 +376,7 @@ details.tt .ttnote{color:var(--muted);margin:1rem 0}
         <div><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
         <div><label for="f-plan">Membership</label>
           <select id="f-plan" name="membership">
+            <option>Waiting list: founding member, £60 a month</option>
             <option>Club member, £75 a month</option>
             <option>Evening member, £50 a month</option>
             <option>Day member, £50 a month</option>
@@ -383,7 +384,7 @@ details.tt .ttnote{color:var(--muted);margin:1rem 0}
           </select>
         </div>
         <div><label for="f-why">Anything you’d like us to know?</label><textarea id="f-why" name="interests" rows="3"></textarea></div>
-        <div><button class="cta" type="submit">Send my application</button></div>
+        <div><button class="cta" type="submit">Join the waiting list</button></div>
         <p class="form-msg" id="formmsg" role="status"></p>
       </form>
       </div>
@@ -408,11 +409,11 @@ details.tt .ttnote{color:var(--muted);margin:1rem 0}
       <h2>Before you join</h2>
       <div style="margin-top:2rem">
         <details><summary>What exactly is Marie Monroe’s Clubhouse?</summary><p>A community clubhouse for wellness and entertainment at Winpenny House on Stockton High Street. Meditation, social nights, nightlife and an upstairs members’ space, all under one roof and all without alcohol.</p></details>
-        <details><summary>How does the Founding 25 offer work?</summary><p>The first 25 members pay £60 a month, locked in for life while their membership stays active, with no joining fee and their photo and name on the founders’ wall. Your first payment covers your first full month from opening day. <a href="/founding/">Claim a founding place</a>.</p></details>
+        <details><summary>How does the Founding 25 offer work?</summary><p>The first 25 members pay £60 a month, locked in for life while their membership stays active, with no joining fee and their photo and name on the founders’ wall. Founding places open when the Clubhouse does, and the waiting list gets first refusal. <a href="#apply" data-plan="Waiting list: founding member, £60 a month">Join the waiting list</a>.</p></details>
         <details><summary>What’s the difference between Club, Day and Evening?</summary><p>Club is everything, £75 a month. Evening is every evening event from 7pm, £50 a month. Day is every daytime class, including morning and after work meditation, £50 a month. A one off £25 joining fee applies to all three. As a founder, it’s only £10 more than Day or Evening to get everything.</p></details>
         <details><summary>Can I come without being a member?</summary><p>Yes. Just pay at the door, subject to space. The house holds a maximum of 60 guests at once, and members always have priority entry.</p></details>
         <details><summary>Can I cancel or bring a friend?</summary><p>You can cancel with no notice needed. If you’re a founder, once you cancel, the founding price is gone for good. Members can bring one friend once a month.</p></details>
-        <details><summary>How do I apply, and when does my membership begin?</summary><p>Fill in the form above. We’ll be in touch personally to confirm your place, or add you to the waiting list once we’re full. Your membership begins once we’ve confirmed it with you.</p></details>
+        <details><summary>How do I apply, and when does my membership begin?</summary><p>Join the waiting list using the form above. We’ll be in touch personally before the doors open to confirm your place. Your membership begins once we’ve confirmed it with you.</p></details>
       </div>
     </div>
   </section>
@@ -450,7 +451,7 @@ details.tt .ttnote{color:var(--muted);margin:1rem 0}
 
 <div class="sticky" id="sticky">
   <span>Founding 25: £60 a month for life</span>
-  <a class="cta" href="/founding/">Claim a place</a>
+  <a class="cta" href="#apply" data-plan="Waiting list: founding member, £60 a month">Join the list</a>
 </div>
 
 <script>
@@ -569,7 +570,7 @@ form.addEventListener("submit", async e => {
   try {
     const r = await fetch(APPLICATION_FORM_LINK, { method: "POST", body: await secureData(form), headers: { Accept: "application/json" } });
     if (!r.ok) throw new Error();
-    markSent(); form.reset(); msg.textContent = "Thank you, your application is in. We’ll be in touch personally to confirm your place. Your membership isn’t active until we’ve done that.";
+    markSent(); form.reset(); msg.textContent = "Thank you, you’re on the list. We’ll be in touch personally before the doors open.";
   } catch { msg.textContent = "That didn’t send. Check your connection and try again."; }
   btn.disabled = false;
 });
