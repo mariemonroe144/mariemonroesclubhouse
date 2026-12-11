@@ -225,6 +225,26 @@ footer nav,footer .social{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.6rem 
 .nav .short{display:none}
 @media (max-width:600px){.top .mark{font-size:.98rem}.nav{gap:.8rem}.nav a{white-space:nowrap;font-size:.82rem}.nav .apply{padding:.45rem .9rem}.nav .short{display:inline}.nav .long{display:none}}
 .secnote{font-size:.8rem;color:var(--muted);margin:.6rem 0 0}
+.pillars.two-up{grid-template-columns:1fr 1fr;max-width:860px;margin-left:auto;margin-right:auto;text-align:left}
+@media (max-width:560px){.pillars.two-up{grid-template-columns:1fr}}
+details.tt{margin:2.4rem auto 0;text-align:left;border:1px solid var(--line);border-radius:8px;padding:1rem 1.2rem}
+details.tt summary{cursor:pointer;color:var(--gold);font-weight:500;text-align:center}
+details.tt .ttnote{color:var(--muted);margin:1rem 0}
+.plans.one{grid-template-columns:minmax(0,560px);justify-content:center}
+.others{max-width:760px;margin:2.4rem auto 0}
+.others h3{font-size:1.4rem;margin-bottom:.8rem}
+.orow{display:grid;grid-template-columns:1fr auto auto;gap:1rem;align-items:center;border-top:1px solid var(--line);padding:.9rem 0}
+.orow b{color:var(--ink);font-weight:600;margin-right:.4rem}
+.orow span{color:var(--muted)}
+.orow a{color:var(--gold);font-weight:500}
+@media (max-width:560px){.orow{grid-template-columns:1fr auto}.orow span:nth-child(2){grid-column:1}}
+.mcards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.6rem;text-align:left}
+.mcard{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:8px;padding:1.5rem;background:var(--night);text-decoration:none;color:inherit}
+.mcard h3{font-size:1.35rem;margin-bottom:.5rem}
+.mcard p{color:var(--muted);font-size:.95rem;margin:0 0 1rem}
+.house .places-grid img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.mcard span{margin-top:auto;color:var(--gold);font-weight:500}
+@media (max-width:860px){.mcards{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -234,10 +254,10 @@ footer nav,footer .social{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.6rem 
     <a class="mark" href="#hero">Marie Monroe’s Clubhouse</a>
     <nav class="nav" aria-label="Main">
       <a href="#house">The house</a>
-      <a href="#week">What’s on</a>
+      <a href="#about">What’s on</a>
       <a class="mob" href="/private-experience/">Fame &amp; Fortune</a>
       <a href="#membership">Membership</a>
-      <a href="#hire">Venue hire</a>
+      <a href="#more">Venue hire</a>
       <a href="#find">Find us</a>
       <a class="apply" href="#membership"><span class="long">Become a member</span><span class="short">Join</span></a>
     </nav>
@@ -248,14 +268,13 @@ footer nav,footer .social{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.6rem 
   <section class="hero" id="hero">
     <div class="hero-inner">
       <img class="logo" src="logo.jpg" alt="Marie Monroe’s Clubhouse" width="220" height="220">
-      <h1>A whole social life, without the alcohol</h1>
-      <p class="sub">A private members’ club inside a Grade II listed Victorian house. Somewhere to meet people, make friends, be entertained and become a regular, every week of the month.</p>
+      <h1>A community clubhouse for wellness and entertainment</h1>
+      <p class="sub">Alcohol free, inside a Grade II listed Victorian house. Somewhere to look after yourself, be entertained and belong, every week of the month.</p>
       <p class="where">Winpenny House, Stockton High Street. Opening soon. Founding places are open now.</p>
       <div class="ctas">
         <a class="cta" href="/founding/">Claim a founding place</a>
-        <a class="cta line" href="#house">Explore the Clubhouse</a>
       </div>
-      <div class="offer" id="scarce"><b>The founding 25:</b> £60 a month, locked in for life. Full refund if we’re not open by 31 January 2027.</div>
+      <div class="offer" id="scarce"><b>The founding 25:</b> £60 a month, locked in for life.</div>
     </div>
   </section>
 
@@ -265,7 +284,7 @@ footer nav,footer .social{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.6rem 
         <span class="eyebrow">Clubhouse update · December 2026</span>
         <h2 style="font-size:clamp(1.8rem,4.5vw,2.6rem);margin-bottom:1rem">Where we’re at</h2>
         <p>A Clubhouse update, because you’ve been so patient and you deserve to know exactly where things are. Winpenny House has had no electricity since before my landlord bought it, and we’ve spent months chasing to get it back on. It’s been a massive stumbling block. No power means no power tools, no hoovers, nothing that plugs in, and now the dark nights are here, with windows on only one side of the building, a cloudy day means working in the dark. So the renovation is moving far slower than I’d like.</p>
-        <p>There’s also the council. Winpenny House is Grade II listed and has never been used for events, so I need their permission before I can host the comedy nights, discos and quizzes I have planned. I didn’t expect to need sign off to give Stockton a community clubhouse, but here we are.</p>
+        <p>There’s also the council. Winpenny House is Grade II listed and has never been used for events, so they say I need their permission before I can host things like comedy nights, discos and quizzes. For real, who do they think they are to tell me that I need their permission to host an event in a building they don’t own?</p>
         <p style="margin-bottom:0">None of this changes the plan. Marie Monroe’s Clubhouse is more than a night out. It’s a community clubhouse for wellness and entertainment, somewhere to meditate in the morning, laugh with friends at night and belong all week. I’m building it from nothing, every setback is part of the story, and I’ll keep sharing every step with you. When those doors open, it’ll be worth the wait.</p>
         <p style="margin:1.2rem 0 0;color:var(--gold-pale);font-style:italic">Marie</p>
       </div>
@@ -274,52 +293,17 @@ footer nav,footer .social{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.6rem 
 
   <section id="about">
     <div class="wrap center">
-      <span class="eyebrow">What is the Clubhouse?</span>
-      <h2>Not somewhere you visit. Somewhere you belong.</h2>
-      <p class="lede">Behind the doors of Winpenny House, beneath crystal chandeliers and a Victorian balcony, there’s a whole week of things to do. Come for the meditation, stay for the quiz. Learn the regulars’ names. Have somewhere that feels like yours, all without alcohol.</p>
-      <div class="pillars">
-        <div class="pillar" style="--c:#2FA36B"><h3>Wellbeing</h3><p>Morning and after work meditation, and Moon Circles on every full and new moon.</p></div>
-        <div class="pillar" style="--c:var(--gold)"><h3>Social</h3><p>Quiz nights, the Redtooth Poker League, chess and games, cards evenings, book club and Conspiracy Club. The easiest way to meet people.</p></div>
-        <div class="pillar" style="--c:var(--pink)"><h3>Nightlife</h3><p>Karaoke, silent discos, sober raves and open mic comedy. A proper night out, then drive yourself home.</p></div>
-        <div class="pillar" style="--c:#A97BE0"><h3>The space</h3><p>The balcony bar and upstairs members’ space, with games, creative and chill out areas, whenever you like.</p></div>
+      <span class="eyebrow">What happens here</span>
+      <h2>Wellness and entertainment, under one roof</h2>
+      <p class="lede">Come for the meditation, stay for the quiz. Learn the regulars’ names. Have somewhere that feels like yours, all without alcohol.</p>
+      <div class="pillars two-up">
+        <div class="pillar" style="--c:#2FA36B"><h3>Wellness</h3><p>Morning and after work meditation, Moon Circles on every full and new moon, and readings, reiki and sekhem by appointment.</p></div>
+        <div class="pillar" style="--c:var(--pink)"><h3>Entertainment</h3><p>Quiz nights, the Redtooth Poker League, chess and games, cards, book club, Conspiracy Club, karaoke, open mic comedy, silent discos and sober raves.</p></div>
       </div>
-      <p class="facts-line">Membership is limited, and members are always let in first.</p>
-    </div>
-  </section>
-
-  <section class="house" id="house">
-    <div class="wrap">
-      <span class="eyebrow">Explore the house</span>
-      <h2>Winpenny House</h2>
-      <p class="lede">A Grade II listed Victorian building with ornate ironwork, a balcony and crystal chandeliers. It’s mid renovation right now, so follow along on our socials as it comes together.</p>
-      <div class="rooms">
-        <div class="room">
-          <span class="label">Downstairs</span>
-          <h3>The main room</h3>
-          <p>Where the classes and events happen.</p>
-        </div>
-        <div class="room">
-          <span class="label">Upstairs</span>
-          <h3>The balcony bar</h3>
-          <p>The bar sits on the Victorian balcony, overlooking the house and its chandeliers. Matcha, coffee and pink lemonade, made to be lingered over. Games, creative and chill out space for members to come and go.</p>
-        </div>
-        <div class="room">
-          <span class="label">The cellar</span>
-          <h3>The old police cells</h3>
-          <p>Now home to murder mystery nights and special events.</p>
-        </div>
-      </div>
-      <p class="secret">And a few things you’ll have to see for yourself.</p>
-    </div>
-  </section>
-
-  <section id="week">
-    <div class="wrap">
-      <div class="week-head">
-        <div><span class="eyebrow">What’s on</span><h2>Your week at the Clubhouse</h2></div>
-        <p>Evening events marked Week 1 and Week 2 alternate, so there’s something different every night of the fortnight. New things are added all the time.</p>
-      </div>
-      <div class="grid" id="grid" role="table" aria-label="Weekly timetable"></div>
+      <details class="tt" id="week">
+        <summary>See the weekly timetable</summary>
+        <p class="ttnote">Evening events marked Week 1 and Week 2 alternate, so there’s something different every night of the fortnight.</p>
+        <div class="grid" id="grid" role="table" aria-label="Weekly timetable"></div>
       <div class="daylist" id="daylist"></div>
       <div class="key">
         <span><i class="sw c-green"></i>Wellbeing</span>
@@ -328,53 +312,31 @@ footer nav,footer .social{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.6rem 
         <span><i class="sw c-pink"></i>Private hire</span>
         <span><i class="sw c-hire"></i>Available to hire</span>
       </div>
-      <p class="also">Plus Moon Circles on every full and new moon, readings, reiki and sekhem by appointment, and special one off events.</p>
-      <p class="coming">We’re in conversation with some brilliant instructors and hosts who may be joining the timetable, so there’s plenty more to be announced, especially during the day.</p>
-      <div class="ctas" style="justify-content:flex-start;margin-top:1.6rem"><a class="cta" href="#membership">Become a member</a></div>
+      </details>
     </div>
   </section>
 
-  <section class="readings" id="readings">
-    <div class="wrap box">
-      <div>
-        <span class="eyebrow">At the Clubhouse</span>
-        <h2>Tarot readings</h2>
-        <p class="lede">Tarot readings are available to book at the clubhouse. I read the energy in your field, face to face, and the cards illustrate and clarify what comes through. You can book them here.</p>
-        <a class="cta" href="https://quantummarie.com">Book your reading</a>
+  <section class="house" id="house">
+    <div class="wrap">
+      <span class="eyebrow">The house</span>
+      <h2>Winpenny House</h2>
+      <p class="lede">A Grade II listed Victorian building with ornate ironwork, a balcony and crystal chandeliers. Classes and events happen in the main room downstairs, the sober bar sits on the balcony upstairs, and the old police cells in the cellar host murder mystery nights. It’s mid renovation right now, so follow along on our socials as it comes together.</p>
+      <div class="places-grid">
+        <figure><img src="render-1.jpg" alt="Artist’s impression of the Clubhouse" loading="lazy"><figcaption>How it will look</figcaption></figure>
+        <figure><img src="render-2.jpg" alt="Artist’s impression of the Clubhouse" loading="lazy"><figcaption>How it will look</figcaption></figure>
+        <figure><img src="during-1.jpg" alt="Winpenny House during the renovation" loading="lazy"><figcaption>The renovation so far</figcaption></figure>
       </div>
-      <div class="meta">£60<small>45 minutes, face to face, at the Clubhouse</small></div>
-    </div>
-  </section>
-
-  <section id="private-experience">
-    <div class="wrap box" style="display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:center">
-      <div>
-        <span class="eyebrow">Private hire, Sundays only</span>
-        <h2>Fame &amp; Fortune</h2>
-        <p class="lede">The whole Clubhouse to yourselves for five hours. Five hours in a Grade II listed Victorian house with your favourite people and nobody else. Private readings, karaoke and music, a spread of food from a local caterer, plus add-ons like a sound bath or vision board session. Birthdays, hen parties and celebrations, Sundays only.</p>
-        <a class="cta" href="/private-experience/">See Fame &amp; Fortune</a>
-      </div>
-      <div style="font-family:'Playfair Display',Georgia,serif;font-size:2.4rem;color:var(--ink);line-height:1.1">£89<small style="display:block;font-family:Montserrat,Arial,sans-serif;font-size:.95rem;color:var(--muted);margin-top:.4rem">with a reading, £49 without</small></div>
     </div>
   </section>
 
   <section id="membership">
     <div class="wrap">
       <div class="center">
-        <span class="eyebrow">Why become a member?</span>
-        <h2>Your social life, sorted</h2>
+        <span class="eyebrow">Membership</span>
+        <h2>Your place to belong</h2>
+        <p class="lede">Something on every week, familiar faces, priority entry and member prices. Membership is limited, so it never turns into a crowd.</p>
       </div>
-      <div class="why">
-        <div><h3>Something on every week</h3><p>A full timetable to build your week around, from morning meditation to Saturday night.</p></div>
-        <div><h3>Familiar faces</h3><p>The same people, week after week. A place to meet friends and make new ones.</p></div>
-        <div><h3>Upstairs is yours</h3><p>The balcony bar and members’ space, somewhere to go that isn’t home or work.</p></div>
-        <div><h3>Members first</h3><p>Priority entry, so members are always let in before anyone else.</p></div>
-        <div><h3>Member prices</h3><p>Special events at member prices.</p></div>
-        <div><h3>Kept intimate</h3><p>Membership is limited, so it never turns into a crowd.</p></div>
-      </div>
-      <p class="capnote"><strong>How capacity works.</strong> The house holds a maximum of 60 guests at once. Members always have priority entry over non members. Membership is limited, and once it’s full, new applicants join the waiting list.</p>
-
-      <div class="plans">
+      <div class="plans one">
         <div class="plan founder">
           <span class="tag">Founding 25</span>
           <h3>Founding member</h3>
@@ -391,95 +353,19 @@ footer nav,footer .social{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.6rem 
             <li>Your photo and name on the founders’ wall, part of the Clubhouse’s history</li>
           </ul>
           <a class="cta" href="/founding/">Claim a founding place</a>
-          <p class="fine" id="places">Twenty five founding places. Full refund if we’re not open by 31 January 2027.</p>
-        </div>
-        <div class="plan club">
-          <span class="tag">Recommended</span>
-          <h3>Club member</h3>
-          <div class="pprice">£75<small> a month</small></div>
-          <p class="sub">Everything the Clubhouse has to offer.</p>
-          <ul>
-            <li>The whole weekly timetable, day and evening</li>
-            <li>The wider Clubhouse experience</li>
-            <li>Priority entry</li>
-            <li>Bring one friend once a month</li>
-            <li>£25 one off joining fee</li>
-          </ul>
-          <a class="cta line" href="#apply" data-plan="Club member, £75 a month">Become a Club member</a>
-          <p class="fine">For £25 more than a Day or Evening membership, you get everything.</p>
+          <p class="fine" id="places">Twenty five founding places.</p>
         </div>
       </div>
-
-      <div class="halves">
-        <div class="half">
-          <h3>Evening</h3>
-          <div class="hprice">£50<small> a month</small></div>
-          <p>Every evening event from 7pm, from quiz nights and karaoke to silent discos and sober raves. A night out without the bar bill or the taxi home, because you can drive.</p>
-          <p class="paysfor">Pays for itself after five nights at £12 on the door.</p>
-          <a class="cta line" href="#apply" data-plan="Evening member, £50 a month">Apply for Evening</a>
-        </div>
-        <div class="half">
-          <h3>Day</h3>
-          <div class="hprice">£50<small> a month</small></div>
-          <p>Every daytime class, including morning and after work meditation.</p>
-          <p class="paysfor">Pays for itself after five classes at £10 on the door.</p>
-          <a class="cta line" href="#apply" data-plan="Day member, £50 a month">Apply for Day</a>
-        </div>
+      <div class="others">
+        <h3>Other memberships</h3>
+        <div class="orow"><span><b>Club</b> Everything, day and evening</span><span>£75 a month</span><a href="#apply" data-plan="Club member, £75 a month">Apply</a></div>
+        <div class="orow"><span><b>Evening</b> Every evening event from 7pm</span><span>£50 a month</span><a href="#apply" data-plan="Evening member, £50 a month">Apply</a></div>
+        <div class="orow"><span><b>Day</b> Every daytime class, including meditation</span><span>£50 a month</span><a href="#apply" data-plan="Day member, £50 a month">Apply</a></div>
+        <p class="fine">A one off £25 joining fee applies to Club, Evening and Day. Not a member? Pay at the door, subject to space: £10 daytime classes, £12 evening events, £25 Silent Disco and Sober Rave.</p>
       </div>
-      <p class="compare">As a founder, it’s only £10 more than a Day or Evening membership to get everything, locked in for life.</p>
-      <p class="joinfee">All memberships include priority entry. A one off £25 joining fee applies to Day, Evening and Club memberships. Waived for the founding 25.</p>
-    </div>
-  </section>
-
-  <section id="visit" style="background:var(--purple)">
-    <div class="wrap center">
-      <span class="eyebrow">Not a member yet?</span>
-      <h2>Come and try it</h2>
-      <p class="lede">No booking needed. Just pay at the door, subject to space.</p>
-      <div class="visitprices">
-        <div><b>£10</b><span>Daytime classes</span></div>
-        <div><b>£12</b><span>Evening events</span></div>
-        <div><b>£25</b><span>Silent Disco and Sober Rave</span></div>
-      </div>
-      <p class="lede" style="margin-top:1.6rem">The house holds 60 at once and members always get in first. On busy nights, members are guaranteed a place and walk ins aren’t.</p>
-      <div class="ctas"><a class="cta" href="#week">See what’s on</a><a class="cta line" href="#membership">Become a member</a></div>
-    </div>
-  </section>
-
-
-  <section class="making" id="making">
-    <div class="wrap">
-      <span class="eyebrow">The making of the Clubhouse</span>
-      <h2>From empty shell to clubhouse</h2>
-      <p class="lede">Winpenny House sat empty. This is the journey of bringing it back to life.</p>
-      <div id="gallery"></div>
-    </div>
-  </section>
-
-  <section id="find">
-    <div class="wrap">
-      <span class="eyebrow">Find us</span>
-      <h2>In the heart of Stockton High Street</h2>
-      <p class="lede">Winpenny House, 45 High Street, Stockton-on-Tees.</p>
-      <div class="places-grid">
-        <figure><img src="location-house.jpg" alt="Winpenny House on Stockton High Street" loading="lazy"><figcaption>Winpenny House, 45 High Street</figcaption></figure>
-        <figure><img src="location-fountains.jpg" alt="The fountains on Stockton High Street at dusk" loading="lazy"><figcaption>Opposite the fountains</figcaption></figure>
-        <figure><img src="location-park.jpg" alt="The new riverside park in Stockton" loading="lazy"><figcaption>Next to the new park</figcaption></figure>
-      </div>
-      <div class="map"><iframe title="Map showing Winpenny House, 45 High Street, Stockton-on-Tees" src="https://www.google.com/maps?q=Winpenny+House,+45+High+Street,+Stockton-on-Tees&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
-    </div>
-  </section>
-
-  <section class="apply-sec" id="apply">
-    <div class="narrow">
-      <span class="eyebrow">Become a member</span>
-      <h2>Apply for membership</h2>
-      <p class="lede">Membership is limited. Tell us a little about yourself and we’ll be in touch.</p>
-      <ol class="steps">
-        <li>Send your application below. It takes a minute.</li>
-        <li>We get in touch personally to confirm your place, or add you to the waiting list once we’re full.</li>
-        <li>Your membership starts once we’ve confirmed it with you.</li>
-      </ol>
+      <div class="narrow" id="apply" style="padding:0;margin-top:3rem">
+        <h3 style="font-size:1.6rem;margin-bottom:.4rem">Apply or enquire</h3>
+        <p class="lede" style="margin-top:0">Tell us a little about yourself and we’ll be in touch personally.</p>
       <form id="applyform" novalidate>
         <input type="hidden" name="_subject" value="New Clubhouse membership application">
         <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
@@ -493,12 +379,26 @@ footer nav,footer .social{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.6rem 
             <option>Club member, £75 a month</option>
             <option>Evening member, £50 a month</option>
             <option>Day member, £50 a month</option>
+            <option>Venue hire: running a class or workshop</option>
           </select>
         </div>
-        <div><label for="f-why">What would you come for?</label><textarea id="f-why" name="interests" rows="3"></textarea></div>
+        <div><label for="f-why">Anything you’d like us to know?</label><textarea id="f-why" name="interests" rows="3"></textarea></div>
         <div><button class="cta" type="submit">Send my application</button></div>
         <p class="form-msg" id="formmsg" role="status"></p>
       </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="more" style="background:var(--purple)">
+    <div class="wrap center">
+      <span class="eyebrow">More at the Clubhouse</span>
+      <h2>Readings, parties and hire</h2>
+      <div class="mcards">
+        <a class="mcard" href="https://quantummarie.com"><h3>Tarot readings</h3><p>45 minutes, face to face, at the Clubhouse. £60.</p><span>Book a reading</span></a>
+        <a class="mcard" href="/private-experience/"><h3>Fame &amp; Fortune</h3><p>The whole Clubhouse to yourselves for five hours. Sundays only.</p><span>See Fame &amp; Fortune</span></a>
+        <a class="mcard" href="#apply" data-plan="Venue hire: running a class or workshop"><h3>Venue hire</h3><p>Run your class or workshop here. Ideal for yoga and pilates instructors.</p><span>Send an enquiry</span></a>
+      </div>
     </div>
   </section>
 
@@ -507,50 +407,28 @@ footer nav,footer .social{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.6rem 
       <span class="eyebrow">Questions</span>
       <h2>Before you join</h2>
       <div style="margin-top:2rem">
-        <details><summary>What exactly is Marie Monroe’s Clubhouse?</summary><p>A private members’ club at Winpenny House on Stockton High Street. A whole social life without the alcohol: wellbeing, social nights, nightlife and an upstairs members’ space, all under one roof.</p></details>
-        <details><summary>What’s included in membership?</summary><p>Depending on your membership, the weekly timetable, the balcony bar and upstairs members’ space, priority entry, and member prices on special events.</p></details>
-        <details><summary>What’s the difference between Club, Day and Evening?</summary><p>Club is everything, £75 a month. Evening is every evening event from 7pm, £50 a month. Day is every daytime class, including morning and after work meditation, £50 a month.</p></details>
-        <details><summary>How does the Founding 25 offer work?</summary><p>The first 25 members pay £60 a month, locked in for life while their membership stays active, for the whole weekly timetable, unlimited meditation, the balcony bar and upstairs whenever they like, priority entry, member prices on special events, no joining fee, and their photo and name on the founders’ wall. Your first payment covers your first full month from opening day. <a href="/founding/">Claim a founding place</a>.</p></details>
-        <details><summary>What if you don’t open in time?</summary><p>If the Clubhouse isn’t open by 31 January 2027, founders get a full refund.</p></details>
-        <details><summary>Can I cancel?</summary><p>Yes, with no notice needed. If you’re a founder, once you cancel, the founding price is gone for good.</p></details>
-        <details><summary>Is there a joining fee?</summary><p>A one off £25 joining fee applies to Day, Evening and Club memberships. It’s waived for the founding 25.</p></details>
-        <details><summary>What happens when membership is full?</summary><p>Membership is limited. Once every place is taken, new applicants join the waiting list.</p></details>
-        <details><summary>Can I come without being a member?</summary><p>Yes. Just pay at the door, subject to space. Daytime classes are £10, evening events £12, and Silent Disco and Sober Rave £25. Members always get in first.</p></details>
-        <details><summary>Can I bring a friend?</summary><p>Yes. Members can bring one friend once a month.</p></details>
-        <details><summary>What happens if an event is full?</summary><p>The house holds a maximum of 60 guests at once. Members always have priority entry over non members.</p></details>
-        <details><summary>Where is the Clubhouse?</summary><p>Winpenny House, 45 High Street, Stockton-on-Tees. Opposite the fountains, next to the new park.</p></details>
-        <details><summary>How do I apply?</summary><p>Fill in the application form. We’ll be in touch personally to confirm your place, or add you to the waiting list once we’re full.</p></details>
-        <details><summary>When does my membership begin?</summary><p>Once we’ve been in touch and confirmed your place with you.</p></details>
+        <details><summary>What exactly is Marie Monroe’s Clubhouse?</summary><p>A community clubhouse for wellness and entertainment at Winpenny House on Stockton High Street. Meditation, social nights, nightlife and an upstairs members’ space, all under one roof and all without alcohol.</p></details>
+        <details><summary>How does the Founding 25 offer work?</summary><p>The first 25 members pay £60 a month, locked in for life while their membership stays active, with no joining fee and their photo and name on the founders’ wall. Your first payment covers your first full month from opening day. <a href="/founding/">Claim a founding place</a>.</p></details>
+        <details><summary>What’s the difference between Club, Day and Evening?</summary><p>Club is everything, £75 a month. Evening is every evening event from 7pm, £50 a month. Day is every daytime class, including morning and after work meditation, £50 a month. A one off £25 joining fee applies to all three. As a founder, it’s only £10 more than Day or Evening to get everything.</p></details>
+        <details><summary>Can I come without being a member?</summary><p>Yes. Just pay at the door, subject to space. The house holds a maximum of 60 guests at once, and members always have priority entry.</p></details>
+        <details><summary>Can I cancel or bring a friend?</summary><p>You can cancel with no notice needed. If you’re a founder, once you cancel, the founding price is gone for good. Members can bring one friend once a month.</p></details>
+        <details><summary>How do I apply, and when does my membership begin?</summary><p>Fill in the form above. We’ll be in touch personally to confirm your place, or add you to the waiting list once we’re full. Your membership begins once we’ve confirmed it with you.</p></details>
       </div>
     </div>
   </section>
 
-  <section id="hire" style="background:var(--purple)">
-    <div class="wrap pair">
-      <div>
-        <span class="eyebrow">Venue hire</span>
-        <h2>Hire the house</h2>
-        <p style="margin-top:1.2rem"><strong style="color:var(--ink);font-weight:500">Planning a party?</strong> Birthdays, hen parties and celebrations are booked as Fame &amp; Fortune, on Sundays only.</p>
-        <a class="cta" href="/private-experience/">See Fame &amp; Fortune</a>
-        <p style="margin-top:2rem"><strong style="color:var(--ink);font-weight:500">Running a class or workshop?</strong> Classes and workshops are welcome downstairs. Ideal for yoga and pilates instructors looking for a regular weekly slot. Any slot marked available on the timetable can be booked. Send an enquiry and we’ll be in touch.</p>
-        <form id="hireform" novalidate style="margin-top:1.2rem">
-          <input type="hidden" name="_subject" value="Venue hire enquiry">
-          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
-          <div class="two">
-            <div><label for="h-name">Name</label><input id="h-name" name="name" type="text" autocomplete="name" required></div>
-            <div><label for="h-phone">Phone</label><input id="h-phone" name="phone" type="tel" autocomplete="tel"></div>
-          </div>
-          <div><label for="h-email">Email</label><input id="h-email" name="email" type="email" autocomplete="email" required></div>
-          <div><label for="h-msg">What would you like to run, and when?</label><textarea id="h-msg" name="hire_enquiry" rows="3"></textarea></div>
-          <div><button class="cta line" type="submit">Send my enquiry</button></div>
-          <p class="form-msg" id="hiremsg" role="status"></p>
-        </form>
+  <section id="find">
+    <div class="wrap">
+      <span class="eyebrow">Find us</span>
+      <h2>In the heart of Stockton High Street</h2>
+      <p class="lede">Winpenny House, 45 High Street, Stockton-on-Tees.</p>
+      <div class="places-grid">
+        <figure><img src="location-house.jpg" alt="Winpenny House on Stockton High Street" loading="lazy"><figcaption>Winpenny House, 45 High Street</figcaption></figure>
+        <figure><img src="location-fountains.jpg" alt="The fountains on Stockton High Street at dusk" loading="lazy"><figcaption>Opposite the fountains</figcaption></figure>
+        <figure><img src="location-park.jpg" alt="The new riverside park in Stockton" loading="lazy"><figcaption>Next to the new park</figcaption></figure>
       </div>
-      <div>
-        <span class="eyebrow">Opening night</span>
-        <h2>Everyone’s invited</h2>
-        <p style="margin-top:1.2rem">The date will be announced on our socials, so follow along and bring everyone you know.</p>
-      </div>
+      <p class="lede" style="margin-top:1.6rem"><strong style="color:var(--ink);font-weight:500">Opening night:</strong> everyone’s invited. The date will be announced on our socials, so follow along and bring everyone you know.</p>
+      <div class="map"><iframe title="Map showing Winpenny House, 45 High Street, Stockton-on-Tees" src="https://www.google.com/maps?q=Winpenny+House,+45+High+Street,+Stockton-on-Tees&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
     </div>
   </section>
 </main>
@@ -560,8 +438,8 @@ footer nav,footer .social{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.6rem 
   Winpenny House, 45 High Street, Stockton-on-Tees
   <nav aria-label="Footer">
     <a href="#membership">Membership</a>
-    <a href="#week">What’s on</a>
-    <a href="#hire">Venue hire</a>
+    <a href="#about">What’s on</a>
+    <a href="#more">Venue hire</a>
     <a href="https://quantummarie.com">Book a tarot reading</a>
     <a href="/private-experience/">Fame &amp; Fortune</a>
     <a href="https://quantummarie.com/about/">About Marie Monroe</a>
@@ -590,12 +468,6 @@ const FOUNDING_PLACES_TAKEN = 0;
 const SOCIAL = { Instagram: "https://www.instagram.com/mariemonroesclubhouse", Facebook: "", TikTok: "" };
 
 
-// Making of photos. Upload images to the same folder and list them here.
-const PHOTOS = {
-  before: ["before-1.jpg", "before-2.jpg", "before-3.jpg"],
-  during: ["during-1.jpg", "during-2.jpg", "during-3.jpg"],
-  render: ["render-1.jpg", "render-2.jpg"]
-};
 
 // The weekly timetable. "green" wellbeing, "gold" social nights,
 // "purple" nightlife, "pink" Fame & Fortune, "hire" available to hire.
@@ -649,12 +521,6 @@ document.getElementById("daylist").innerHTML = days.map(d => `<div class="dcard"
   return `<div class="slot"><div class="t">${esc(t.label)}${t.week ? `<small>${esc(t.week)}</small>` : ""}</div><div class="cell c-${c}">${esc(n)}</div></div>`;
 }).join("")}</div>`).join("");
 
-// making of gallery (photos that aren't uploaded yet are hidden)
-const STAGES = [["before", "Before"], ["during", "During"], ["render", "How it will look", "Artist’s impression while we finish things off."]];
-document.getElementById("gallery").innerHTML = STAGES.map(([k, title, note]) =>
-  `<div class="stage"><h3>${title}</h3><div class="photos">${(PHOTOS[k] || []).map(f =>
-    `<figure><img src="${esc(f)}" alt="${title}, Winpenny House" loading="lazy" onerror="this.parentNode.classList.add('missing')"></figure>`).join("")}</div>${note ? `<p class="note">${note}</p>` : ""}</div>`).join("");
-
 // socials
 document.getElementById("social").innerHTML = Object.entries(SOCIAL).filter(([, u]) => u).map(([n, u]) => `<a href="${esc(u)}" rel="noopener">${n}</a>`).join("");
 
@@ -706,20 +572,6 @@ form.addEventListener("submit", async e => {
     markSent(); form.reset(); msg.textContent = "Thank you, your application is in. We’ll be in touch personally to confirm your place. Your membership isn’t active until we’ve done that.";
   } catch { msg.textContent = "That didn’t send. Check your connection and try again."; }
   btn.disabled = false;
-});
-// venue hire enquiry form (sent to the same Formspree inbox)
-const hf=document.getElementById("hireform"), hm=document.getElementById("hiremsg");
-hf.addEventListener("submit", async e => {
-  e.preventDefault();
-  if (!hf.name.value.trim() || !hf.email.value.trim()){ hm.textContent = "Please add your name and email."; return; }
-  const bk = blocked(hf, hm); if (bk === "wait") return; if (bk){ hf.reset(); hm.textContent = "Thank you."; return; }
-  const b=hf.querySelector("button"); b.disabled=true; hm.textContent="Sending…";
-  try {
-    const r = await fetch(APPLICATION_FORM_LINK, { method:"POST", body: await secureData(hf), headers:{ Accept:"application/json" } });
-    if (!r.ok) throw new Error();
-    markSent(); hf.reset(); hm.textContent = "Thank you, your enquiry is in. We’ll be in touch.";
-  } catch { hm.textContent = "That didn’t send. Check your connection and try again."; }
-  b.disabled=false;
 });
 </script>
 </body>
